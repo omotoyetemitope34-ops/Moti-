@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFD700">
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+    .then(() => console.log('Service Worker registered'))
+    .catch((err) => console.log('Service Worker registration failed:', err));
+  }
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotivateMe App</title>
+<style>
+  /* === RESET & GLOBAL STYLES === */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #333;
+    position: relative;
+  }
+
+  /* Overlay for readability */
+  body::before {
+    content:"";
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background-color: rgba(255, 255, 255, 0.25); /* subtle white overlay */
+    z-index:-1;
+  }
+
+  /* === SCREEN STYLING === */
+  .screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .screen.active {
+    display: flex;
+  }
+
+  header, footer {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin: 10px;
+  }
+
+  header h1, main h2 {
+    text-align: center;
+  }
+
+  header p, main p {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 { font-size: 2.5rem; margin-bottom: 10px; }
+  h2 { font-size: 2rem; margin-bottom: 10px; }
+  p { font-size: 1.2rem; max-width: 600px; }
+
+  button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #f5c542;
+    color: #333;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s, background-color 0.2s;
+  }
+
+  button:hover {
+    background-color: #e0b020;
+    transform: scale(1.05);
+  }
+
+  /* === QUOTE CARDS WITH PREMIUM GRADIENT === */
+  .quote-card {
+    width: 90%;
+    max-width: 600px;
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, rgba(245,197,66,0.85), rgba(255,221,89,0.7));
+    color: #333;
+  }
+
+  .quote-text { font-size: 1.5rem; margin-bottom: 10px; }
+  .quote-author { font-size: 1.1rem; text-align: right; color: #333; }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    p { font-size: 1rem; }
+    button { font-size: 0.9rem; padding: 10px 20px; }
+    .quote-text { font-size: 1.2rem; }
+    .quote-author { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: WELCOME -->
+<div class="screen active" id="screen1">
+  <header>
+    <h1>Welcome to MotivateMe</h1>
+    <p>Your daily dose of motivation</p>
+  </header>
+  <main>
+    <h2>Start Your Journey</h2>
+    <p>Get inspired every day with short motivational quotes and affirmations.</p>
+    <button onclick="showScreen(2)">Explore →</button>
+    <button onclick="showScreen(3)">Skip to Quotes →</button>
+  </main>
+  <footer>
+    <p>Use buttons to navigate</p>
+  </footer>
+</div>
+
+<!-- SCREEN 2: DASHBOARD -->
+<div class="screen" id="screen2">
+  <header>
+    <h1>Today's Motivation</h1>
+  </header>
+  <main>
+    <div class="quote-card">
+      <div class="quote-text">"The biggest temptation is to settle for too little."</div>
+      <div class="quote-author">- Thomas Merton</div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text">"Believe you can and you're halfway there."</div>
+      <div class="quote-author">- Theodore Roosevelt</div>
+    </div>
+  </main>
+  <footer>
+    <button onclick="showScreen(3)">View Quote Library →</button>
+    <button onclick="showScreen(1)">Back →</button>
+  </footer>
+</div>
+
+<!-- SCREEN 3: QUOTE LIBRARY -->
+<div class="screen" id="screen3">
+  <header>
+    <h1>Quote Library</h1>
+  </header>
+  <main>
+    <!-- Expanded 20+ quotes -->
+    <div class="quote-card"><div class="quote-text">"Your limitation—it’s only your imagination."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Push yourself, because no one else is going to do it for you."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Great things never come from comfort zones."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Dream it. Wish it. Do it."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Success doesn’t just find you. You have to go out and get it."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Don’t stop when you’re tired. Stop when you’re done."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Wake up with determination. Go to bed with satisfaction."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Do something today that your future self will thank you for."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Little things make big days."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"It’s going to be hard, but hard does not mean impossible."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Don’t wait for opportunity. Create it."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Sometimes later becomes never. Do it now."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"The harder you work for something, the greater you’ll feel when you achieve it."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Dream bigger. Do bigger."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Don’t watch the clock; do what it does. Keep going."</div><div class="quote-author">- Sam Levenson</div></div>
+    <div class="quote-card"><div class="quote-text">"Success is not for the lazy."</div><div class="quote-author">- Unknown</div></div>
+    <div class="quote-card"><div class="quote-text">"Make each day your masterpiece."</div><div class="quote-author">- John Wooden</div></div>
+    <div class="quote-card"><div class="quote-text">"Motivation gets you started. Habit keeps you going."</div><div class="quote-author">- Jim Ryun</div></div>
+    <div class="quote-card"><div class="quote-text">"Believe in yourself and all that you are."</div><div class="quote-author">- Christian D. Larson</div></div>
+    <div class="quote-card"><div class="quote-text">"You don’t have to be great to start, but you have to start to be great."</div><div class="quote-author">- Zig Ziglar</div></div>
+  </main>
+  <footer>
+    <button onclick="showScreen(2)">Back to Dashboard →</button>
+    <button onclick="showScreen(1)">Back to Start →</button>
+  </footer>
+</div>
+
+<script>
+function showScreen(number) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen' + number).classList.add('active');
+}
+</script>
+
+</body>
+</html>
